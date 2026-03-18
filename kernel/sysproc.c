@@ -91,3 +91,19 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+// [Project 1 modification]  
+uint64
+sys_trace(void)
+{
+  int mask;
+
+  // Retrieve the argument 
+  argint(0, &mask);
+
+  // Save to the process struct
+  myproc()->trace_mask = mask;
+
+  return 0;
+}
+
