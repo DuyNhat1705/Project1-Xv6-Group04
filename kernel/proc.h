@@ -104,4 +104,14 @@ struct proc {
   struct file *ofile[NOFILE];  // Open files
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
+  int trace_mask;              // [Project 1 modification] Bit mask for syscall trace()
+};
+
+// [Project 1 modification]
+struct procinfo {
+  int pid;
+  int ppid;
+  int state;
+  uint64 sz;
+  char name[16];
 };

@@ -5,6 +5,7 @@
 #include "memlayout.h"
 #include "spinlock.h"
 #include "proc.h"
+extern struct proc proc[NPROC]; // [Project 1 modification]  
 
 uint64
 sys_exit(void)
@@ -90,4 +91,53 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+
+// [Project 1 modification]  
+uint64
+sys_trace(void)
+{
+  int mask;
+
+  // Retrieve the argument 
+  argint(0, &mask);
+
+  // Save to the process struct
+  myproc()->trace_mask = mask;
+
+  return 0;
+}
+
+// [Project 1 modification]  
+uint64
+sys_procinfo(void)
+{
+    int pid;
+    uint64 addr;
+
+    // get arguments
+    argint(0, &pid);
+    argaddr(1, &addr);
+
+    struct proc *p;
+    struct procinfo info;
+
+    // loop process table
+    for(p = proc; p < &proc[NPROC]; p++){
+        if(p->pid == pid){
+            info.pid = p->pid;
+            info.ppid = p->parent ? p->parent->pid : 0;
+            info.state = p->state;
+            info.sz = p->sz;
+            safestrcpy(info.name, p->name, sizeof(info.name));
+
+            // copy to user space
+            if(copyout(myproc()->pagetable, addr, (char*)&info, sizeof(info)) < 0)
+                return -1;
+
+            return 0;
+        }
+    }
+
+    return -1;
 }
