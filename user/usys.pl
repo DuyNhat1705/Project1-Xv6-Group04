@@ -37,3 +37,5 @@ entry("sbrk");
 entry("sleep");
 entry("uptime");
 entry("trace"); # [Project 1 modification]
+entry("procinfo"); # [Project 1 modification]
+

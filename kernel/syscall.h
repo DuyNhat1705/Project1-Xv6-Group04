@@ -21,3 +21,5 @@
 #define SYS_mkdir  20
 #define SYS_close  21
 #define SYS_trace  22 //[Project 1 modification]
+#define SYS_procinfo 23  //[Project 1 modification]
+

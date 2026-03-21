@@ -1,4 +1,12 @@
 struct stat;
+// [Project 1 modification]
+struct procinfo {
+  int pid;
+  int ppid;
+  int state;
+  uint64 sz;
+  char name[16];
+};
 
 // system calls
 int fork(void);
@@ -23,6 +31,7 @@ char* sbrk(int);
 int sleep(int);
 int uptime(void);
 int trace(int); // [Project 1 modification]
+int procinfo(int pid, struct procinfo *info); // [Project 1 modification]
 
 // ulib.c
 int stat(const char*, struct stat*);
