@@ -114,30 +114,27 @@ sys_procinfo(void)
 {
     int pid;
     uint64 addr;
-
     // get arguments
     argint(0, &pid);
     argaddr(1, &addr);
-
     struct proc *p;
     struct procinfo info;
-
     // loop process table
     for(p = proc; p < &proc[NPROC]; p++){
+        acquire(&p->lock);
         if(p->pid == pid){
             info.pid = p->pid;
             info.ppid = p->parent ? p->parent->pid : 0;
             info.state = p->state;
             info.sz = p->sz;
             safestrcpy(info.name, p->name, sizeof(info.name));
-
+            release(&p->lock);  // release before copyout
             // copy to user space
             if(copyout(myproc()->pagetable, addr, (char*)&info, sizeof(info)) < 0)
                 return -1;
-
             return 0;
         }
+        release(&p->lock);
     }
-
     return -1;
 }
